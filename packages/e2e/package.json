@@ -6,61 +6,18 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "test": "node --test src/*.test.mjs",
     "typecheck": "tsc --noEmit"
   },
   "exports": {
-    ".": {
-      "types": "./src/index.d.mts",
-      "import": "./src/index.mjs"
-    },
     "./env": {
       "types": "./src/env.d.mts",
       "import": "./src/env.mjs"
-    },
-    "./executor": {
-      "types": "./src/executor.d.mts",
-      "import": "./src/executor.mjs"
-    },
-    "./tenants": {
-      "types": "./src/tenants.d.mts",
-      "import": "./src/tenants.mjs"
-    },
-    "./identity-tools": {
-      "types": "./src/identity-tools.d.mts",
-      "import": "./src/identity-tools.mjs"
-    },
-    "./app": {
-      "types": "./src/app.d.mts",
-      "import": "./src/app.mjs"
-    },
-    "./browser": {
-      "types": "./src/browser.d.mts",
-      "import": "./src/browser.mjs"
-    },
-    "./waits": {
-      "types": "./src/waits.d.mts",
-      "import": "./src/waits.mjs"
-    },
-    "./artifacts": {
-      "types": "./src/artifacts.d.mts",
-      "import": "./src/artifacts.mjs"
-    },
-    "./mcp": {
-      "types": "./src/mcp.d.mts",
-      "import": "./src/mcp.mjs"
-    },
-    "./fake-ai": {
-      "types": "./src/fake-ai.d.mts",
-      "import": "./src/fake-ai.mjs"
     }
   },
   "files": [
     "src"
   ],
   "dependencies": {
-    "@coasys/ad4m": "*",
-    "@we/csp": "workspace:*",
     "playwright-core": "^1.64.1"
   },
   "devDependencies": {

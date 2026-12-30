@@ -152,7 +152,7 @@ function propsOf(src, [start, end]) {
   return found;
 }
 
-const files = execSync(`find packages apps -name '*.tsx' -not -path '*/node_modules/*' -not -path '*/dist/*'`, {
+const files = execSync(`find packages -name '*.tsx' -not -path '*/node_modules/*' -not -path '*/dist/*'`, {
   cwd: ROOT,
   encoding: 'utf8',
 })
