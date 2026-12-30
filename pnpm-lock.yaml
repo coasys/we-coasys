@@ -24,6 +24,9 @@ importers:
       '@typescript-eslint/parser':
         specifier: ^8.72.1
         version: 8.72.1(eslint@10.14.0(jiti@2.7.0))(typescript@6.0.3)
+      '@we/design-utils':
+        specifier: workspace:*
+        version: link:packages/design-system/utils
       eslint:
         specifier: ^10.14.0
         version: 10.14.0(jiti@2.7.0)
