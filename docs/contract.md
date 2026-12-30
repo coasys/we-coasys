@@ -93,8 +93,17 @@ Views calculate with them. The grammar is closed, in WE as well: something new i
 | Grammar                      | `packages/schema-system/expressions/src/parser.ts`, `lexer.ts` | `expressions.test.ts` beside them |
 | Functions and what they give | `packages/schema-system/expressions/src/functions.ts`          | the same                          |
 
-The Coasys Browser calculates most of it in Rust (`crates/we-expr`), and compares that with vectors of WE that are not in
-this repository (`packages/schema-system/conformance/vectors`).
+The Coasys Browser calculates most of it in Rust (`crates/we-expr`), and has WE's vectors for that in its own repository.
+
+## Functions of the program
+
+A view calls them like the others: `today({ days: 7 })`, `can(…)`, `signalTally(…)`. The browser hands every name it does not
+know itself to them, for a view from a stranger as well. So all 38 are there, and none may go.
+
+| What                    | Where                                                                                                | Test                                |
+| ----------------------- | ---------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| Their names             | `catalogFunctions` in `packages/app-shell/src/shared/sources/index.ts`, published by `packages/host` | `packages/host/tests/names.test.ts` |
+| What they take and give | one file for each beside it                                                                          | most: `packages/app-shell/tests/`   |
 
 ## When taking from WE
 
@@ -102,7 +111,8 @@ this repository (`packages/schema-system/conformance/vectors`).
 git diff main...take-from-we -- packages/entities/src/manifest packages/entities/src/constants.ts \
   packages/block-system/shared/src/{content,marks,core-blocks,serialization}.ts \
   packages/design-system/2-themes/src/{migrate,overrides}.ts packages/design-system/1-tokens/scripts/__snapshots__ \
-  packages/design-system/3-primitives/src/parts.ts packages/design-system/types/src
+  packages/design-system/3-primitives/src/parts.ts packages/design-system/types/src \
+  packages/app-shell/src/shared/sources
 ```
 
 A line that goes away there is a question to answer before the merge is published.

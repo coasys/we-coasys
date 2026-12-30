@@ -13,23 +13,28 @@ gave it (`@we/tokens`), so changes can go both ways. On npm the packages are cal
 
 ## The packages
 
-| On npm: `@coasys/we-…`                                             | Here                                     | What it is                                                     |
-| ------------------------------------------------------------------ | ---------------------------------------- | -------------------------------------------------------------- |
-| **`tokens`**                                                       | `packages/design-system/1-tokens`        | sizes, colours, roles, fonts, as CSS variables and as names    |
-| **`themes`**                                                       | `packages/design-system/2-themes`        | the themes, and the code that puts one on                      |
-| **`primitives`**                                                   | `packages/design-system/3-primitives`    | the elements: `we-button`, `we-icon`, …                        |
-| **`components`**                                                   | `packages/design-system/4-components`    | what is built of them in Solid: rows, cards, menus             |
-| **`design-utils`**                                                 | `packages/design-system/utils`           | from the props of an element to its style                      |
-| **`block-solid`**                                                  | `packages/block-system/frameworks/solid` | the block editor, and what shows a text                        |
-| **`graph-solid`**                                                  | `packages/graph-system/frameworks/solid` | the graph view                                                 |
-| **`expressions`**                                                  | `packages/schema-system/expressions`     | the expression language                                        |
-| `design-types`, `drag`                                             | `packages/design-system/…`               | types; what is being dragged                                   |
-| `block-shared`                                                     | `packages/block-system/shared`           | the format of a text, and how it is stored                     |
-| `graph-core`, `graph-expanders`, `graph-layouts`, `graph-protocol` | `packages/graph-system/…`                | the graph without a screen                                     |
-| `backend-shared`, `entities`, `query`, `optimism`                  | `packages/…`                             | what a record is, WE's own kinds, queries, writes on their way |
+| On npm: `@coasys/we-…`                                             | Here                                     | What it is                                                           |
+| ------------------------------------------------------------------ | ---------------------------------------- | -------------------------------------------------------------------- |
+| **`tokens`**                                                       | `packages/design-system/1-tokens`        | sizes, colours, roles, fonts, as CSS variables and as names          |
+| **`themes`**                                                       | `packages/design-system/2-themes`        | the themes, and the code that puts one on                            |
+| **`primitives`**                                                   | `packages/design-system/3-primitives`    | the elements: `we-button`, `we-icon`, …                              |
+| **`components`**                                                   | `packages/design-system/4-components`    | what is built of them in Solid: rows, cards, menus                   |
+| **`design-utils`**                                                 | `packages/design-system/utils`           | from the props of an element to its style                            |
+| **`block-solid`**                                                  | `packages/block-system/frameworks/solid` | the block editor, and what shows a text                              |
+| **`graph-solid`**                                                  | `packages/graph-system/frameworks/solid` | the graph view                                                       |
+| **`expressions`**                                                  | `packages/schema-system/expressions`     | the expression language                                              |
+| **`host`**                                                         | `packages/host`                          | the functions a view can call, and the style rules of rows and cards |
+| `design-types`, `drag`                                             | `packages/design-system/…`               | types; what is being dragged                                         |
+| `block-shared`                                                     | `packages/block-system/shared`           | the format of a text, and how it is stored                           |
+| `graph-core`, `graph-expanders`, `graph-layouts`, `graph-protocol` | `packages/graph-system/…`                | the graph without a screen                                           |
+| `backend-shared`, `entities`, `query`, `optimism`                  | `packages/…`                             | what a record is, WE's own kinds, queries, writes on their way       |
 
-The bold ones the browser imports; they need the others. `packages/cli` prints the build's banner, `packages/e2e` finds
-Chrome for the browser tests, and `packages/app-shell` is one file such a test reads. These three are not published.
+The bold ones the browser imports; they need the others.
+
+`host` is ours: WE has these two pieces inside of its app. Their source lies at WE's paths, unchanged, in
+`packages/app-shell`, `module-system`, `schema-system/shared`, `templates`, `calendar` and `clock`. None of these is
+published; `host` bundles what it needs of them ([its README](packages/host/README.md)). Also not published: `packages/cli`
+prints the build's banner, `packages/e2e` finds Chrome for the browser tests.
 
 Three things differ from a build of WE:
 
@@ -88,7 +93,8 @@ pnpm install && pnpm build && pnpm typecheck && pnpm test && pnpm lint
 ```
 
 The script merges, and settles by itself what is always the same: folders we do not have stay away, also new ones
-(`scripts/kept-from-we.txt` is the list of what we have), this README stays, a `package.json` is merged by its keys, the
+(`scripts/kept-from-we.txt` is the list of what we have), the files `packages/host` is built from come along, also when WE
+adds one, this README stays, a `package.json` is merged by its keys, the
 lockfile is made anew from WE's. It stops where both sides changed the same lines. Solve these, `git add` them, and run
 `scripts/take-from-we.sh --continue`. When a package needs one that is not here, the script names it.
 
