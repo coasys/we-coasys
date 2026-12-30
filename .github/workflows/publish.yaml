@@ -1,0 +1,68 @@
+# Publishes the packages to npm. It runs only when a person starts it (Actions > Publish > Run workflow).
+#
+# There is no npm token, here or in the settings: npm trusts this file in this repository (trusted publishing, OIDC), and
+# gives the run a pass of its own that ends with it. README.md, "Publish", says how a person sets that up. The name of this
+# file and of the environment are part of that agreement: change them on npm too.
+name: Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish. Without it the packages are only made and tested, and lie in the run as an artifact.
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  pack:
+    name: Build, test and pack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: node scripts/pack.mjs dist-packages
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: packages
+          path: dist-packages
+          if-no-files-found: error
+
+  # A job of its own, and the only one that may ask for the pass: it runs nothing of ours or of a dependency, only npm.
+  publish:
+    name: Publish
+    needs: pack
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04 # npm trusts only runners of GitHub
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24 # brings npm 11.5.1 or later, which trusted publishing needs
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: packages
+          path: packages
+      - name: Publish what npm does not have yet
+        working-directory: packages
+        run: |
+          set -euo pipefail
+          while read -r file; do
+            id=$(tar xzOf "$file" package/package.json | node -p 'const p = JSON.parse(require("fs").readFileSync(0)); `${p.name}@${p.version}`')
+            if [ -n "$(npm view "$id" version 2>/dev/null || true)" ]; then echo "$id is there"; continue; fi
+            npm publish "./$file" --access public
+          done < order.txt

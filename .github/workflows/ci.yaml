@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # The checks WE has for these packages, beside each other. Each job builds for itself: it takes about half a minute.
+    name: ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Typecheck
+            run: pnpm typecheck
+          - name: Tests
+            run: pnpm test
+          - name: Browser tests
+            run: WE_CHROME=/usr/bin/google-chrome pnpm --filter @we/primitives test:browser
+          - name: Lint
+            run: pnpm lint && pnpm lint:css
+          - name: Format, props and generated files
+            run: |
+              pnpm format:check
+              pnpm check:we-props
+              pnpm --filter @we/entities generate:types
+              test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }
+          - name: Pack
+            run: node scripts/pack.mjs dist-packages
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: ${{ matrix.run }}
