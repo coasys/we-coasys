@@ -59,7 +59,7 @@ is not ours.
 
 ## Change one
 
-You need Node 24 (`.nvmrc`) and pnpm 10 (`packageManager`).
+You need Node 24 (`.nvmrc`) and pnpm 10 (`packageManager`): `corepack enable` gives the right pnpm.
 
 ```sh
 pnpm install
@@ -71,6 +71,9 @@ pnpm --filter @we/primitives test:browser    # in Chrome. WE_CHROME and WE_CHROM
 
 Before you rename or remove anything, read [docs/contract.md](docs/contract.md). Keep a change small and where it
 belongs, and do not move or reformat files: each such line is a conflict the next time we take from WE.
+
+A new pull request goes to coasys/we unless you say otherwise, because GitHub proposes the repository a fork came from: choose
+`coasys/we-coasys` as "base repository", or use `gh pr create -R coasys/we-coasys --base main`.
 
 To try it in the browser before it is published, make this machine a registry for a moment:
 
@@ -136,11 +139,12 @@ publishing](https://docs.npmjs.com/trusted-publishers)). It can only trust it fo
 publishes the first version. This person needs the right to publish in the npm organisation `coasys`, two-factor
 login, Node 24 and npm 11.15 or later.
 
-1. On GitHub, in `coasys/we-coasys`: Settings > Environments > New environment, name `npm`. Allow only the branch
-   `main` there, and name the people who have to say yes to a run ("Required reviewers").
+1. The environment `npm` is there already, on GitHub in `coasys/we-coasys` (Settings > Environments): it takes only the
+   branch `main`, and a person has to approve each run that publishes.
 2. The first version, from a clean checkout of `main`:
 
    ```sh
+   corepack enable && npm install --global npm@^11.15.0       # Node 24 may bring an older npm
    pnpm install --frozen-lockfile && pnpm build && pnpm test
    node scripts/pack.mjs dist-packages
    npm login
@@ -160,8 +164,8 @@ login, Node 24 and npm 11.15 or later.
    tokens". Trusted publishing goes on working.
 5. `npm logout`.
 
-A package that is new later needs steps 2 and 3 for itself. While the repository is private npm publishes, but adds no
-proof of origin (provenance).
+A package that is new later needs steps 2 and 3 for itself. npm adds a proof of origin (provenance) to what the
+workflow publishes, not to what a person publishes by hand.
 
 ## Licence
 
