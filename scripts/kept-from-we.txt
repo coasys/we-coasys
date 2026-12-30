@@ -1,12 +1,48 @@
 # The paths of WE this repository has: a folder ends with a slash. `scripts/take-from-we.sh` leaves out whatever a
 # merge from WE brings elsewhere. To have something more from WE, add its path here and take it once by hand:
 #   git checkout upstream -- <path>
+# The files packages/host is built from are not on the list: scripts/host-files.mjs finds them. Their tests are.
+packages/app-shell/src/shared/kernels/vectors/boardArrangement.json
+packages/app-shell/src/shared/kernels/vectors/taskStatusWrite.json
+packages/app-shell/src/shared/kernels/vectors/vocabularyOrder.json
+packages/app-shell/src/shared/kernels/vectors/workflowLanes.json
+packages/app-shell/tests/arrangedBoard.test.ts
+packages/app-shell/tests/boardArrangement.test.ts
+packages/app-shell/tests/calendarFile.test.ts
+packages/app-shell/tests/calendarMonth.test.ts
+packages/app-shell/tests/canAt.test.ts
+packages/app-shell/tests/canWhy.test.ts
+packages/app-shell/tests/creationPath.test.ts
+packages/app-shell/tests/dsInteropPrecedence.test.ts
+packages/app-shell/tests/evidenceSubjects.test.ts
+packages/app-shell/tests/interpretationCandidates.test.ts
+packages/app-shell/tests/kindHue.test.ts
+packages/app-shell/tests/presentation.test.ts
+packages/app-shell/tests/reactors.test.ts
+packages/app-shell/tests/recordDisplay.test.ts
+packages/app-shell/tests/recordFormKernel.test.ts
+packages/app-shell/tests/requirementLabel.test.ts
+packages/app-shell/tests/signalTally.test.ts
+packages/app-shell/tests/signalTypesByUse.test.ts
+packages/app-shell/tests/spacePolicy.test.ts
+packages/app-shell/tests/spaceRoles.test.ts
+packages/app-shell/tests/taskStatusWrite.test.ts
+packages/app-shell/tests/treeSpines.test.ts
+packages/app-shell/tests/vocabularyOrder.test.ts
+packages/app-shell/tests/voices.test.ts
+packages/app-shell/tests/workflowDraft.test.ts
+packages/app-shell/tests/workflowEdit.test.ts
+packages/app-shell/tests/workflowLanes.test.ts
+packages/app-shell/tests/workflowSubjects.test.ts
+packages/app-shell/tests/workflowViews.test.ts
 packages/backend-system/conformance/vectors/operations/we-core/placement-drawn.json
 packages/backend-system/conformance/vectors/records/iris.json
 packages/backend-system/conformance/vectors/records/rdf.json
 packages/backend-system/shared/
 packages/block-system/
+packages/calendar/
 packages/cli/
+packages/clock/
 packages/design-system/1-tokens/
 packages/design-system/2-themes/
 packages/design-system/3-primitives/
@@ -22,7 +58,6 @@ packages/graph-system/
 packages/optimism/
 packages/query/
 packages/schema-system/expressions/
-packages/app-shell/src/frameworks/solid/dsInterop.ts
 packages/e2e/src/env.d.mts
 packages/e2e/src/env.mjs
 packages/e2e/package.json

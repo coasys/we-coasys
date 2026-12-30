@@ -195,6 +195,11 @@ export default [
       'apps/we-mobile/www/**',
       'apps/we-mobile/android/**',
       'apps/we-mobile/ios/**',
+      // Files of packages that are not here whole (packages/host/README.md): WE lints them, with their types.
+      'packages/app-shell/**',
+      'packages/module-system/**',
+      'packages/schema-system/shared/**',
+      'packages/templates/**',
       // Registries generated for a seed other than WE's own (`WE_SEED`), gitignored and outside every
       // tsconfig — see scripts/seed.cjs.
       '**/.seed-build/**',

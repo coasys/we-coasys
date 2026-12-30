@@ -1,0 +1,6 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": { "target": "ESNext", "noEmit": true, "lib": ["ESNext", "DOM"], "types": ["node"] },
+  // WE's files are not checked here: their types lead through half of WE's app. WE checks them before they come.
+  "include": ["src/**/*.d.ts", "tests/**/*.ts", "*.config.ts", "sources.d.mts"]
+}

@@ -28,19 +28,31 @@ if [ "${1:-}" != --continue ]; then
   git rev-parse -q --verify MERGE_HEAD >/dev/null || { cat "$list/merge.log" >&2; die "git did not begin the merge"; }
   base=$(git merge-base HEAD MERGE_HEAD)
 
+  # 0. What packages/host is built from, there and here: WE may have given it a new file, or one less.
+  node scripts/host-files.mjs MERGE_HEAD >"$list/host" ||
+    { git merge --abort; die "packages/host/sources.mjs no longer fits this commit of WE: see above, and change it first"; }
+  node scripts/host-files.mjs HEAD >"$list/host.before"
+
   # 1. What we do not have stays away: deleted here and changed there, or new there and not on the list.
   git ls-files | sort -u >"$list/index"
   git ls-tree -r --name-only HEAD | sort >"$list/ours"
   comm -23 "$list/index" "$list/ours" >"$list/new"
   git ls-tree -r --name-only "$base" | sort >"$list/base"
-  grep -vE '^(#|$)' scripts/kept-from-we.txt >"$list/kept"
+  { grep -vE '^(#|$)' scripts/kept-from-we.txt; cat "$list/host"; } >"$list/kept"
   awk 'NR==FNR { if ($0 ~ /\/$/) dir[++n]=$0; else file[$0]; next }
     { ok = ($0 in file); for (i=1; i<=n && !ok; i++) ok = (index($0, dir[i]) == 1); if (!ok) print }' \
     "$list/kept" "$list/new" >"$list/away"
-  comm -12 "$list/new" "$list/base" >>"$list/away" # on the list, and we took it out
+  sort "$list/host" >"$list/host.sorted"
+  comm -12 "$list/new" "$list/base" | comm -23 - "$list/host.sorted" >>"$list/away" # on the list, and we took it out
+  comm -13 "$list/host.sorted" <(sort "$list/host.before") >>"$list/away"           # packages/host needs it no more
   sort -u -o "$list/away" "$list/away"
   if [ -s "$list/away" ]; then git rm -rqf --ignore-unmatch --pathspec-from-file="$list/away" >/dev/null; fi
   echo "stays away: $(wc -l <"$list/away") files"
+
+  while read -r f; do
+    git checkout -q MERGE_HEAD -- "$f"
+    echo "packages/host needs one more: $f"
+  done < <(comm -23 "$list/host.sorted" "$list/ours")
 
   # 2. The README is ours.
   git checkout -q HEAD -- README.md
@@ -54,7 +66,7 @@ if [ "${1:-}" != --continue ]; then
     git show "$base:$f" >"$list/x" 2>/dev/null || echo '{}' >"$list/x"
     git show "HEAD:$f" >"$list/y"
     git show "MERGE_HEAD:$f" >"$list/z"
-    if node scripts/merge-package-json.mjs "$list/x" "$list/y" "$list/z" "$f" && pnpm exec prettier --log-level warn --write "$f"; then git add "$f"; else bad="$bad $f"; fi
+    if node scripts/merge-package-json.mjs "$list/x" "$list/y" "$list/z" "$f" && node_modules/.bin/prettier --log-level warn --write "$f"; then git add "$f"; else bad="$bad $f"; fi
   done
 
   # 4. The lockfile: WE's, so that the versions are the ones WE runs. It is made to fit below.

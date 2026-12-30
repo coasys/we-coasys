@@ -18,7 +18,7 @@ export const publishedName = (name) => name.replace(/^@we\//, '@coasys/we-');
 /** One version for all packages: they are built and published together. */
 export const VERSION = '0.1.0';
 /** What the Coasys Browser imports. What these need is published as well. */
-const IMPORTED = 'tokens themes primitives components design-utils block-solid graph-solid expressions'.split(' ');
+const IMPORTED = 'tokens themes primitives components design-utils block-solid graph-solid expressions host'.split(' ');
 
 export const ROOT = path.resolve(import.meta.dirname, '..');
 
