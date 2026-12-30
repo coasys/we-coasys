@@ -1,100 +1,162 @@
-# WE
+# WE packages of the Coasys Browser
 
-WE is a decentralized application framework and design system built on AD4M. It provides everything needed to build dynamic, schema-driven applications — a token-based design system, a JSON-schema renderer, a graph engine, feature modules, and apps for web, desktop and phone.
+The design system, the block editor, the graph view and the expression language of [WE](https://github.com/coasys/we), as
+the packages the Coasys Browser takes from npm.
 
-**New here? Read [Why WE Exists](./VISION.md)** — the vision, the problem, and what WE is for.
+This is a fork that shares its history with WE. What the browser does not use is taken out. The source keeps the names WE
+gave it (`@we/tokens`), so changes can go both ways. On npm the packages are called `@coasys/we-tokens` and so on.
 
-## Quick Start
+| Branch     | What it is                                                                    |
+| ---------- | ----------------------------------------------------------------------------- |
+| `main`     | our line. It began at WE's commit `0e712f95e`. Packages are published from it |
+| `upstream` | WE's `dev` as it is. Nobody commits to it                                     |
 
-You need Node.js 24 and pnpm.
+## The packages
 
-```bash
-git clone https://github.com/coasys/we.git
-cd we
-pnpm setup-workspace                # install, build and configure everything
+| On npm: `@coasys/we-…`                                             | Here                                     | What it is                                                     |
+| ------------------------------------------------------------------ | ---------------------------------------- | -------------------------------------------------------------- |
+| **`tokens`**                                                       | `packages/design-system/1-tokens`        | sizes, colours, roles, fonts, as CSS variables and as names    |
+| **`themes`**                                                       | `packages/design-system/2-themes`        | the themes, and the code that puts one on                      |
+| **`primitives`**                                                   | `packages/design-system/3-primitives`    | the elements: `we-button`, `we-icon`, …                        |
+| **`components`**                                                   | `packages/design-system/4-components`    | what is built of them in Solid: rows, cards, menus             |
+| **`design-utils`**                                                 | `packages/design-system/utils`           | from the props of an element to its style                      |
+| **`block-solid`**                                                  | `packages/block-system/frameworks/solid` | the block editor, and what shows a text                        |
+| **`graph-solid`**                                                  | `packages/graph-system/frameworks/solid` | the graph view                                                 |
+| **`expressions`**                                                  | `packages/schema-system/expressions`     | the expression language                                        |
+| `design-types`, `drag`                                             | `packages/design-system/…`               | types; what is being dragged                                   |
+| `block-shared`                                                     | `packages/block-system/shared`           | the format of a text, and how it is stored                     |
+| `graph-core`, `graph-expanders`, `graph-layouts`, `graph-protocol` | `packages/graph-system/…`                | the graph without a screen                                     |
+| `backend-shared`, `entities`, `query`, `optimism`                  | `packages/…`                             | what a record is, WE's own kinds, queries, writes on their way |
 
-pnpm --filter @we/app-preview dev   # the whole app on sample data, no AD4M node needed
-pnpm dev:web                        # the web app, connected to an AD4M node
-pnpm dev:electron                   # the desktop app, with a node of its own
+The bold ones the browser imports; they need the others. `packages/cli` prints the build's banner, `packages/e2e` finds
+Chrome for the browser tests, and `packages/app-shell` is one file such a test reads. These three are not published.
+
+Three things differ from a build of WE:
+
+- The primitives carry only the icons that are named in this repository. Others are loaded from a CDN when they are drawn,
+  unless the program gives its own with `setIconResolver`, as the Coasys Browser does.
+- `AGENTS.md` files are written by a tool of WE that is not here. They come with a merge from WE.
+- `bundles/` is empty, so the contrast test of the themes sees the built-in themes and not those of WE's example apps.
+
+## Use them
+
+Name each package by an alias. The imports then stay `@we/…`, which is also how the packages import each other:
+
+```json
+"dependencies": {
+  "@we/tokens": "npm:@coasys/we-tokens@^0.1.0",
+  "@we/primitives": "npm:@coasys/we-primitives@^0.1.0"
+}
 ```
 
-What each target needs, and what you will see when it opens, is in
-**[Developer Setup](./docs/getting-started/developer-setup.md)**.
+With Vite, `resolve.dedupe` should name `solid-js`. No package asks for a `@we/…` name without an alias: that scope on npm
+is not ours.
 
-## Documentation
+## Change one
 
-- **[Contributing](./CONTRIBUTING.md)** - The four contributor tracks, from reshaping your own space to adding to this repo
-- **[Contribution Surfaces](./docs/contributing/surfaces.md)** - Every slot WE accepts a contribution into, and which one your intent belongs in
-- **[Developer Setup](./docs/getting-started/developer-setup.md)** - The setup guide: what each target needs, commands, troubleshooting
-- **[Seed System](./docs/getting-started/seed-system.md)** - Seed file architecture, configuration, and examples
-- **[Codebase Map](./docs/architecture/codebase-map.md)** - Architecture: the stack, the seams, where things live
-- **[All docs →](./docs/README.md)**
+You need Node 24 (`.nvmrc`) and pnpm 10 (`packageManager`).
 
-## Workspace Structure
-
-### Packages
-
-| Directory                                        | What it is                                                                                               |
-| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
-| **[design-system/](./packages/design-system)**   | Tokens, themes, Lit primitives, Solid components, and the shared drag session                            |
-| **[schema-system/](./packages/schema-system)**   | What a schema means (framework-neutral), the expression language, the Solid renderer, portable fragments |
-| **[block-system/](./packages/block-system)**     | Block-based content: the composer, its marks and how they are stored                                     |
-| **[entities](./packages/entities)**              | WE's record types (Space, blocks, …)                                                                     |
-| **[backend-system/](./packages/backend-system)** | The backend contract, its AD4M adapter, and the in-memory reference implementation                       |
-| **[query](./packages/query)**                    | The query language: what a query is, and how it is planned against a backend                             |
-| **[graph-system/](./packages/graph-system)**     | The graph engine behind `GraphView`                                                                      |
-| **[vis-system/](./packages/vis-system)**         | Charts as data                                                                                           |
-| **[module-system/](./packages/module-system)**   | The feature-module contract and the bundled modules: calls, notes, transcription, the globe and others   |
-| **[templates/](./packages/templates)**           | The shell's screens, the built-in space templates and views, the showcase, and whole apps as data        |
-| **[app-shell](./packages/app-shell)**            | The application shell: stores, registries, boot                                                          |
-| **[editor](./packages/editor)**                  | The template and theme editor                                                                            |
-| **[agent-tools](./packages/agent-tools)**        | The tools WE gives AI agents, and its own assistant                                                      |
-| **[ai-context](./packages/ai-context)**          | Generates the schema and agent reference (the `AGENTS.md` files) from code                               |
-
-These are the main ones. How they fit together is in the
-[Codebase Map](./docs/architecture/codebase-map.md).
-
-### Apps
-
-- **[@we/app-web](./apps/we-web)** - The web app
-- **[@we/app-electron](./apps/we-electron)** - The desktop app. Linux today: macOS builds are paused until the AD4M executor builds there again, and Windows is not supported yet
-- **[@we/app-tauri](./apps/we-tauri)** - A Tauri desktop app: maintained, but not fully tested or offered to users; Electron is the supported desktop app
-- **[@we/app-mobile](./apps/we-mobile)** - The phone app: the web build in a Capacitor shell (Android; the iOS project is kept, not built in CI)
-- **[@we/app-preview](./apps/we-preview)** - The whole app on in-memory data, with no node, for working on the interface
-- **[playgrounds](./apps/playgrounds)** - Development playgrounds
-
-## Features
-
-### Deployments
-
-- **One seed file**: `we-seed.json` says what a deployment includes, and the platform configuration is generated from it
-- **White-labelling**: name, icon, boot screen and the app it opens in, from the seed
-- **Embedded apps**: existing AD4M web apps run inside WE, in an iframe
-
-### Framework & Design System
-
-- **Schema-Driven UI**: Build interfaces from JSON schemas with `@we/schema-solid`
-- **Component Library**: Tokens, themes, primitives and components
-- **Backend Contract**: The renderer and design system never import a backend — AD4M is one adapter behind `@we/backend-shared`
-- **Portable formats**: [specifications](./docs/spec/README.md) for running WE's templates and data in another program
-- **Framework Support**: SolidJS today; the schema semantics are framework-neutral by construction
-
-## Development
-
-```bash
-pnpm validate:seed      # Validate seed configuration (after a build)
-pnpm validate:schemas   # Validate all template schemas
-pnpm build              # Build all packages (serialized: cross-package builds share output dirs)
-pnpm test               # Run every package's tests (--no-bail: see all failures at once)
-pnpm typecheck          # Typecheck (packages that define a typecheck script)
-pnpm lint               # ESLint, zero-warning policy
-pnpm lint:css           # Stylelint over authored CSS
-pnpm build:web          # Production builds per target
-pnpm build:electron
-pnpm build:tauri
+```sh
+pnpm install
+pnpm build                                   # the packages read each other's dist: build first
+pnpm --filter @we/themes test                # one of them; then:
+pnpm typecheck && pnpm test && pnpm lint && pnpm lint:css && pnpm format:check && pnpm check:we-props
+pnpm --filter @we/primitives test:browser    # in Chrome. WE_CHROME and WE_CHROME_PATH name another one
 ```
 
-## Support
+Before you rename or remove anything, read [docs/contract.md](docs/contract.md). Keep a change small and where it
+belongs, and do not move or reformat files: each such line is a conflict the next time we take from WE.
 
-For issues or questions, please open an issue on GitHub. To report a security problem, do not open an
-issue: follow [SECURITY.md](./SECURITY.md).
+To try it in the browser before it is published, make this machine a registry for a moment:
+
+```sh
+node scripts/pack.mjs dist-packages
+node scripts/registry.mjs dist-packages 4490
+npm_config_registry=http://127.0.0.1:4490 pnpm install     # in the other project
+```
+
+Do not commit the lockfile that comes from this: it holds the checksums of your build.
+
+## Take from WE
+
+```sh
+git remote add we https://github.com/coasys/we.git         # once
+git fetch we dev && git branch -f upstream we/dev
+git switch -c take-from-we main
+scripts/take-from-we.sh
+pnpm install && pnpm build && pnpm typecheck && pnpm test && pnpm lint
+```
+
+The script merges, and settles by itself what is always the same: folders we do not have stay away, also new ones
+(`scripts/kept-from-we.txt` is the list of what we have), this README stays, a `package.json` is merged by its keys, the
+lockfile is made anew from WE's. It stops where both sides changed the same lines. Solve these, `git add` them, and run
+`scripts/take-from-we.sh --continue`. When a package needs one that is not here, the script names it.
+
+Look at what came with [docs/contract.md](docs/contract.md) beside it, and at a merge that changes a
+`package.json`. Merge it as a merge: a squash would lose what git needs for the next time.
+
+One change alone, before the rest: `git cherry-pick -x <commit>`.
+
+## Give back
+
+A change for WE begins at WE's line, so that nothing of ours goes along:
+
+```sh
+git switch -c fix/what-it-is upstream
+git cherry-pick <commit of main>                           # paths and names are the same in both
+git push <your fork of WE> fix/what-it-is                  # and a pull request to coasys/we, branch dev
+```
+
+So put what may interest WE in a commit of its own, without a change to `scripts/`, `.github/` or this README. When WE
+has taken it, the next merge finds both sides the same.
+
+## Publish
+
+All packages have one version and are published together.
+
+1. Set `VERSION` in `scripts/packages.mjs`, run `node scripts/packages.mjs --write && pnpm format`, commit, merge to `main`.
+   While it begins with 0: a change that breaks something raises the middle number, any other the last one.
+2. On GitHub: Actions > Publish > Run workflow, on `main`. Without the tick it only makes the packages, to look at.
+   With it, it publishes those npm does not have yet, so a run that broke off can be started again.
+3. In the browser: raise the versions, `pnpm install`, `pnpm dedupe`.
+
+A published version cannot be changed or used again. `scripts/pack.mjs` writes the published names and aliases; the
+source has none of them. `scripts/packages.mjs` is the one place for the repository's address, the names and the version.
+
+### Set it up, once
+
+No npm token is stored anywhere. npm trusts one workflow file of one repository instead ([trusted
+publishing](https://docs.npmjs.com/trusted-publishers)). It can only trust it for a package that exists, so a person
+publishes the first version. This person needs the right to publish in the npm organisation `coasys`, two-factor
+login, Node 24 and npm 11.15 or later.
+
+1. On GitHub, in `coasys/we-coasys`: Settings > Environments > New environment, name `npm`. Allow only the branch
+   `main` there, and name the people who have to say yes to a run ("Required reviewers").
+2. The first version, from a clean checkout of `main`:
+
+   ```sh
+   pnpm install --frozen-lockfile && pnpm build && pnpm test
+   node scripts/pack.mjs dist-packages
+   npm login
+   (cd dist-packages && while read -r f <&3; do npm publish "./$f" --access public; done 3< order.txt)
+   ```
+
+3. Tell npm which workflow to trust. It asks for the second factor once, and offers to skip it for five minutes:
+
+   ```sh
+   for name in $(node scripts/packages.mjs --names); do
+     npm trust github "$name" --repo coasys/we-coasys --file publish.yaml --env npm --allow-publish --yes
+     sleep 2
+   done
+   ```
+
+4. On npmjs.com, for each package: Settings > Publishing access > "Require two-factor authentication and disallow
+   tokens". Trusted publishing goes on working.
+5. `npm logout`.
+
+A package that is new later needs steps 2 and 3 for itself. While the repository is private npm publishes, but adds no
+proof of origin (provenance).
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). Copyright (c) 2025-2026 James Weir and the contributors of WE.
