@@ -3,6 +3,7 @@
  *
  *   node scripts/packages.mjs           compare each package.json with what stands here
  *   node scripts/packages.mjs --write   write it into each package.json
+ *   node scripts/packages.mjs --names   the published names, in the order to publish
  *
  * In the source every package keeps the name WE gave it, so that a merge from WE stays small. Only
  * `scripts/pack.mjs` gives out the published names.
@@ -41,7 +42,10 @@ export const PACKAGES = [];
 (function take(names, way) {
   for (const name of names) {
     const p = workspace.get(name);
-    if (!p) throw new Error(`${name} is needed (${way.join(' > ')}) and is not in this repository`);
+    if (!p) {
+      console.error(`${name} is needed (${way.join(' > ')}) and is not in this repository`);
+      process.exit(1);
+    }
     if (way.includes(name)) throw new Error(`a circle: ${[...way, name].join(' > ')}`);
     if (PACKAGES.includes(p)) continue;
     const { dependencies, peerDependencies } = p.manifest;
@@ -78,7 +82,9 @@ export const stale = () =>
       .map(([k]) => k),
   })).filter((s) => s.fields.length);
 
-if (process.argv[1] === import.meta.filename) {
+if (process.argv[1] === import.meta.filename && process.argv.includes('--names')) {
+  for (const p of PACKAGES) console.log(publishedName(p.name));
+} else if (process.argv[1] === import.meta.filename) {
   const write = process.argv.includes('--write');
   for (const { p, fields } of stale()) {
     console.log(`${p.name}: ${fields.join(', ')}`);

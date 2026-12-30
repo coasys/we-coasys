@@ -24,7 +24,7 @@ if [ "${1:-}" != --continue ]; then
   git merge-base HEAD "$ref" >/dev/null || die "$ref has no history in common with this branch"
   echo "taking $(git rev-list --count --no-merges "HEAD..$ref") commits of $ref"
   # A folder WE moved is not guessed at: most folders of WE look moved or gone from here.
-  git -c merge.directoryRenames=false merge --no-commit --no-ff "$ref" >"$list/merge.log" 2>&1 || true
+  git -c merge.directoryRenames=false -c rerere.enabled=false merge --no-commit --no-ff "$ref" >"$list/merge.log" 2>&1 || true
   git rev-parse -q --verify MERGE_HEAD >/dev/null || { cat "$list/merge.log" >&2; die "git did not begin the merge"; }
   base=$(git merge-base HEAD MERGE_HEAD)
 
@@ -54,7 +54,7 @@ if [ "${1:-}" != --continue ]; then
     git show "$base:$f" >"$list/x" 2>/dev/null || echo '{}' >"$list/x"
     git show "HEAD:$f" >"$list/y"
     git show "MERGE_HEAD:$f" >"$list/z"
-    if node scripts/merge-package-json.mjs "$list/x" "$list/y" "$list/z" "$f"; then git add "$f"; else bad="$bad $f"; fi
+    if node scripts/merge-package-json.mjs "$list/x" "$list/y" "$list/z" "$f" && pnpm exec prettier --log-level warn --write "$f"; then git add "$f"; else bad="$bad $f"; fi
   done
 
   # 4. The lockfile: WE's, so that the versions are the ones WE runs. It is made to fit below.
@@ -79,6 +79,6 @@ node scripts/packages.mjs || die "see above. A package that is missing: scripts/
 HUSKY=0 pnpm install --lockfile-only --no-frozen-lockfile --ignore-scripts >"$list/pnpm.log" 2>&1 || { cat "$list/pnpm.log" >&2; die "the lockfile could not be made. Then --continue"; }
 git add pnpm-lock.yaml
 git diff --quiet || die "not added yet: $(git diff --name-only | tr '\n' ' ')"
-HUSKY=0 git commit -q -m "Take WE's changes up to $(git rev-parse --short MERGE_HEAD)"
+HUSKY=0 git -c rerere.enabled=false commit -q -m "Take WE's changes up to $(git rev-parse --short MERGE_HEAD)"
 git diff --stat=100 HEAD^1 HEAD | tail -25
 echo "merged. Now: pnpm install && pnpm build && pnpm typecheck && pnpm test && pnpm lint"
