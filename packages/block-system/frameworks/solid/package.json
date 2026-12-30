@@ -1,6 +1,6 @@
 {
   "name": "@we/block-solid",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Composable block-based editor and renderer for posts, comments, pages, and more.",
   "repository": {
     "type": "git",

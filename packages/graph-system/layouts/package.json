@@ -1,6 +1,6 @@
 {
   "name": "@we/graph-layouts",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Layout strategies for the graph engine — force, radial, tree, grid and manual",
   "repository": {
     "type": "git",

@@ -1,6 +1,6 @@
 {
   "name": "@we/host",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "What a program that shows WE's views lends them: the functions a view can call, and the style rules of the layout components",
   "repository": {
     "type": "git",

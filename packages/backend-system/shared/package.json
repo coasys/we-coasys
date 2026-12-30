@@ -1,6 +1,6 @@
 {
   "name": "@we/backend-shared",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The backend contract — data, query, identity and ephemeral ports every adapter implements",
   "repository": {
     "type": "git",

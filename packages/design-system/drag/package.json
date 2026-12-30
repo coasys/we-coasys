@@ -1,6 +1,6 @@
 {
   "name": "@we/drag",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The drag session: what is in flight, what is under the pointer, and what happens on release",
   "repository": {
     "type": "git",

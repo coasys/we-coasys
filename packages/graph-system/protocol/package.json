@@ -1,6 +1,6 @@
 {
   "name": "@we/graph-protocol",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The graph system's contracts — expanders, layouts, renderers, behaviours, and how a node is addressed",
   "repository": {
     "type": "git",

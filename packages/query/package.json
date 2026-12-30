@@ -1,6 +1,6 @@
 {
   "name": "@we/query",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The query language — what a query is, how it compiles, what a backend can answer and how one is routed to it — with no backend in sight",
   "repository": {
     "type": "git",
