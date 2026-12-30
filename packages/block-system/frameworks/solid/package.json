@@ -2,6 +2,11 @@
   "name": "@we/block-solid",
   "version": "0.1.0",
   "description": "Composable block-based editor and renderer for posts, comments, pages, and more.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coasys/we-coasys.git",
+    "directory": "packages/block-system/frameworks/solid"
+  },
   "author": "James Weir",
   "license": "MIT",
   "type": "module",

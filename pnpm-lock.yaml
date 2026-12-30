@@ -286,6 +286,9 @@ importers:
       '@floating-ui/dom':
         specifier: ^1.8.0
         version: 1.8.0
+      '@phosphor-icons/core':
+        specifier: ^2.1.1
+        version: 2.1.1
       '@types/leaflet':
         specifier: ^1.9.22
         version: 1.9.22
@@ -323,9 +326,6 @@ importers:
       '@custom-elements-manifest/analyzer':
         specifier: 0.11.0
         version: 0.11.0
-      '@phosphor-icons/core':
-        specifier: ^2.1.1
-        version: 2.1.1
       '@types/node':
         specifier: ^26.6.6
         version: 26.6.6

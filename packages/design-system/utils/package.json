@@ -52,5 +52,10 @@
     "neutralExports": [
       "."
     ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coasys/we-coasys.git",
+    "directory": "packages/design-system/utils"
   }
 }

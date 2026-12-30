@@ -37,5 +37,13 @@
     "typescript": "^6.0.3",
     "vitest": "^5.0.5"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coasys/we-coasys.git",
+    "directory": "packages/graph-system/layouts"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

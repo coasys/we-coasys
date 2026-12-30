@@ -2,6 +2,11 @@
   "name": "@we/graph-solid",
   "version": "0.1.0",
   "description": "SolidJS renderer for the graph engine — DOM nodes, SVG edges, behaviour wiring",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coasys/we-coasys.git",
+    "directory": "packages/graph-system/frameworks/solid"
+  },
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -53,6 +58,9 @@
     "vite": "^8.3.5",
     "vite-plugin-solid": "^2.11.15",
     "vitest": "^5.0.5"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "context": {
     "type": "widgets",

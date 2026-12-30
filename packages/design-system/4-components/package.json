@@ -79,5 +79,10 @@
       "./signals",
       "./step-words"
     ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coasys/we-coasys.git",
+    "directory": "packages/design-system/4-components"
   }
 }
