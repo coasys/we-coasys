@@ -96,3 +96,6 @@ target/
 apps/we-web/e2e-live/screenshots/
 apps/we-web/e2e-live/report/
 apps/we-web/test-results/
+
+# The packed packages, as `scripts/pack.mjs` makes them.
+dist-packages/
