@@ -4,6 +4,7 @@
 # gives the run a pass of its own that ends with it. README.md, "Publish", says how a person sets that up. The name of this
 # file and of the environment are part of that agreement: change them on npm too.
 name: Publish
+run-name: ${{ inputs.publish && 'Publish to npm' || 'Make the packages, publish nothing' }}
 
 on:
   workflow_dispatch:
