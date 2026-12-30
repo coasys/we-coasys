@@ -165,4 +165,4 @@ proof of origin (provenance).
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). Copyright (c) 2025-2026 James Weir and the contributors of WE.
+MIT, see [LICENSE](LICENSE). Copyright (c) 2025-2026 the contributors of WE.
