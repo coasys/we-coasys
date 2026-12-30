@@ -141,7 +141,8 @@ login, Node 24 and npm 11.15 or later.
 
 1. The environment `npm` is there already, on GitHub in `coasys/we-coasys` (Settings > Environments): it takes only the
    branch `main`, and a person has to approve each run that publishes.
-2. The first version, from a clean checkout of `main`:
+2. The short way for steps 2 and 3: `bash scripts/first-upload.sh` (first with `--try`, which changes nothing). It uploads the
+   packages a run on GitHub built. By hand it is, from a clean checkout of `main`:
 
    ```sh
    corepack enable && npm install --global npm@^11.15.0       # Node 24 may bring an older npm
