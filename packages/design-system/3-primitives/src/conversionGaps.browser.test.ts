@@ -33,6 +33,8 @@ beforeAll(async () => {
       loader: 'ts',
     },
     absWorkingDir: ROOT,
+    // app-shell is not here whole and has no packages of its own: its dsInterop.ts finds them in these.
+    nodePaths: [path.join(ROOT, 'node_modules')],
     bundle: true,
     write: false,
     format: 'iife',

@@ -23,7 +23,6 @@
     "@eslint/js": "^10.0.1",
     "@typescript-eslint/eslint-plugin": "^8.72.1",
     "@typescript-eslint/parser": "^8.72.1",
-    "@we/design-utils": "workspace:*",
     "eslint": "^10.14.0",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.7",
@@ -47,5 +46,6 @@
       "esbuild@>=0.27.3 <0.28.1": ">=0.28.1",
       "fast-uri": ">=3.1.6"
     }
-  }
+  },
+  "//": "No workspace: dependency here. pnpm then links that package before it runs prepare, which builds @we/cli, and the packages linked by then have no we-build: a fresh install cannot build. scripts/packages.mjs refuses it."
 }

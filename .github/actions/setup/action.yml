@@ -8,6 +8,9 @@ runs:
       with:
         node-version-file: .nvmrc
         cache: pnpm
+    # Needs nothing installed, and names a mistake that would only show as a broken install.
+    - shell: bash
+      run: node scripts/packages.mjs
     - shell: bash
       run: pnpm install --frozen-lockfile
     - shell: bash

@@ -82,6 +82,21 @@ export const stale = () =>
       .map(([k]) => k),
   })).filter((s) => s.fields.length);
 
+/**
+ * The root may not depend on a package of the workspace. pnpm runs the root's `prepare`, which builds `@we/cli`, only when
+ * what the root depends on is linked, and a package linked before that has no `we-build`. It does not show where `dist` is
+ * there from before: only a fresh install, as in CI, fails, with `we-build: not found`. Find the package another way, as
+ * `conversionGaps.browser.test.ts` of the primitives does.
+ */
+const root = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+const linked = Object.entries({ ...root.dependencies, ...root.devDependencies, ...root.optionalDependencies })
+  .filter(([name, range]) => workspace.has(name) || /^(workspace|link|file):/.test(range))
+  .map(([name]) => name);
+if (linked.length) {
+  console.error(`package.json of the root depends on ${linked.join(', ')}: see the note above this check`);
+  process.exit(1);
+}
+
 if (process.argv[1] === import.meta.filename && process.argv.includes('--names')) {
   for (const p of PACKAGES) console.log(publishedName(p.name));
 } else if (process.argv[1] === import.meta.filename) {
