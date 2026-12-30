@@ -2,6 +2,11 @@
   "name": "@we/graph-core",
   "version": "0.1.0",
   "description": "The graph engine — store, expansion state, viewport, hit-testing and styling, with no framework or backend",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coasys/we-coasys.git",
+    "directory": "packages/graph-system/core"
+  },
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -34,13 +39,8 @@
     "typescript": "^6.0.3",
     "vitest": "^5.0.5"
   },
-  "sideEffects": false,
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/coasys/we-coasys.git",
-    "directory": "packages/graph-system/core"
-  },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "sideEffects": false
 }

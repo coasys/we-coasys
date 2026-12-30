@@ -2,6 +2,11 @@
   "name": "@we/primitives",
   "version": "0.1.0",
   "description": "Web components for WE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coasys/we-coasys.git",
+    "directory": "packages/design-system/3-primitives"
+  },
   "author": "James Weir",
   "license": "MIT",
   "type": "module",
@@ -92,6 +97,11 @@
       "types": "./dist/types/solid/index.d.ts"
     }
   },
+  "files": [
+    "dist",
+    "src/shared/top-layer.ts",
+    "src/shared/seededColor.ts"
+  ],
   "dependencies": {
     "@floating-ui/dom": "^1.8.0",
     "@phosphor-icons/core": "^2.1.1",
@@ -175,15 +185,5 @@
         "./dist/types/solid/primitives/*.d.ts"
       ]
     }
-  },
-  "files": [
-    "dist",
-    "src/shared/top-layer.ts",
-    "src/shared/seededColor.ts"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/coasys/we-coasys.git",
-    "directory": "packages/design-system/3-primitives"
   }
 }

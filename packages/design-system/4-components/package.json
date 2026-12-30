@@ -2,6 +2,11 @@
   "name": "@we/components",
   "version": "0.1.0",
   "description": "Basic components for WE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coasys/we-coasys.git",
+    "directory": "packages/design-system/4-components"
+  },
   "author": "James Weir",
   "license": "MIT",
   "type": "module",
@@ -79,10 +84,5 @@
       "./signals",
       "./step-words"
     ]
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/coasys/we-coasys.git",
-    "directory": "packages/design-system/4-components"
   }
 }

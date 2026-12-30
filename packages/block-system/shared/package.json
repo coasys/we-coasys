@@ -2,6 +2,12 @@
   "name": "@we/block-shared",
   "version": "0.1.0",
   "description": "Shared types and serialization for the WE block system",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coasys/we-coasys.git",
+    "directory": "packages/block-system/shared"
+  },
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "build:steps": "tsup",
@@ -17,6 +23,9 @@
       "import": "./dist/index.js"
     }
   },
+  "files": [
+    "dist"
+  ],
   "dependencies": {
     "@we/backend-shared": "workspace:*",
     "@we/design-types": "workspace:*",
@@ -29,17 +38,8 @@
     "tsup": "^9.0.0",
     "vitest": "^5.0.5"
   },
-  "sideEffects": false,
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/coasys/we-coasys.git",
-    "directory": "packages/block-system/shared"
-  },
-  "files": [
-    "dist"
-  ],
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "sideEffects": false
 }

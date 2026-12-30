@@ -2,6 +2,11 @@
   "name": "@we/design-types",
   "version": "0.1.0",
   "description": "Shared types for WE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coasys/we-coasys.git",
+    "directory": "packages/design-system/types"
+  },
   "author": "James Weir",
   "license": "MIT",
   "type": "module",
@@ -33,10 +38,5 @@
   },
   "publishConfig": {
     "access": "public"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/coasys/we-coasys.git",
-    "directory": "packages/design-system/types"
   }
 }

@@ -2,6 +2,12 @@
   "name": "@we/expressions",
   "version": "0.1.0",
   "description": "WE's expression language: grammar, checker, evaluator and the core function library",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coasys/we-coasys.git",
+    "directory": "packages/schema-system/expressions"
+  },
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "build:steps": "tsup",
@@ -17,6 +23,9 @@
       "import": "./dist/index.js"
     }
   },
+  "files": [
+    "dist"
+  ],
   "dependencies": {
     "@we/query": "workspace:*"
   },
@@ -28,20 +37,11 @@
     "tsup": "^9.0.0",
     "vitest": "^5.0.5"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": false,
   "we": {
     "neutral": true
-  },
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/coasys/we-coasys.git",
-    "directory": "packages/schema-system/expressions"
-  },
-  "files": [
-    "dist"
-  ],
-  "publishConfig": {
-    "access": "public"
   }
 }

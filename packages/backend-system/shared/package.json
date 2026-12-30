@@ -2,6 +2,12 @@
   "name": "@we/backend-shared",
   "version": "0.1.0",
   "description": "The backend contract — data, query, identity and ephemeral ports every adapter implements",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coasys/we-coasys.git",
+    "directory": "packages/backend-system/shared"
+  },
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "build:steps": "tsup",
@@ -18,6 +24,9 @@
       "import": "./dist/index.js"
     }
   },
+  "files": [
+    "dist"
+  ],
   "dependencies": {
     "@we/query": "workspace:*",
     "zod": "^4.6.7"
@@ -29,20 +38,11 @@
     "tsup": "^9.0.0",
     "vitest": "^5.0.5"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "sideEffects": false,
   "we": {
     "neutral": true
-  },
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/coasys/we-coasys.git",
-    "directory": "packages/backend-system/shared"
-  },
-  "files": [
-    "dist"
-  ],
-  "publishConfig": {
-    "access": "public"
   }
 }

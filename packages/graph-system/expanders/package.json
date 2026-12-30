@@ -2,6 +2,11 @@
   "name": "@we/graph-expanders",
   "version": "0.1.0",
   "description": "WE's first-party graph expanders and seed sources — entity relations, containment, properties, schema",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coasys/we-coasys.git",
+    "directory": "packages/graph-system/expanders"
+  },
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -36,13 +41,8 @@
     "typescript": "^6.0.3",
     "vitest": "^5.0.5"
   },
-  "sideEffects": false,
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/coasys/we-coasys.git",
-    "directory": "packages/graph-system/expanders"
-  },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "sideEffects": false
 }

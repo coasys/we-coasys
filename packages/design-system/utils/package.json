@@ -1,6 +1,11 @@
 {
   "name": "@we/design-utils",
   "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coasys/we-coasys.git",
+    "directory": "packages/design-system/utils"
+  },
   "author": "James Weir",
   "license": "MIT",
   "type": "module",
@@ -52,10 +57,5 @@
     "neutralExports": [
       "."
     ]
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/coasys/we-coasys.git",
-    "directory": "packages/design-system/utils"
   }
 }

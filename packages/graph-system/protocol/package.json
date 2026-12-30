@@ -2,6 +2,11 @@
   "name": "@we/graph-protocol",
   "version": "0.1.0",
   "description": "The graph system's contracts — expanders, layouts, renderers, behaviours, and how a node is addressed",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coasys/we-coasys.git",
+    "directory": "packages/graph-system/protocol"
+  },
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -32,13 +37,8 @@
     "typescript": "^6.0.3",
     "vitest": "^5.0.5"
   },
-  "sideEffects": false,
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/coasys/we-coasys.git",
-    "directory": "packages/graph-system/protocol"
-  },
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "sideEffects": false
 }

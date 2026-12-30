@@ -2,6 +2,11 @@
   "name": "@we/drag",
   "version": "0.1.0",
   "description": "The drag session: what is in flight, what is under the pointer, and what happens on release",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coasys/we-coasys.git",
+    "directory": "packages/design-system/drag"
+  },
   "author": "James Weir",
   "license": "MIT",
   "type": "module",
@@ -31,10 +36,5 @@
   "publishConfig": {
     "access": "public"
   },
-  "sideEffects": false,
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/coasys/we-coasys.git",
-    "directory": "packages/design-system/drag"
-  }
+  "sideEffects": false
 }

@@ -2,6 +2,11 @@
   "name": "@we/themes",
   "version": "0.1.0",
   "description": "Style themes for WE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/coasys/we-coasys.git",
+    "directory": "packages/design-system/2-themes"
+  },
   "author": "James Weir",
   "license": "MIT",
   "type": "module",
@@ -66,10 +71,5 @@
   "style": "./dist/index.css",
   "sideEffects": [
     "*.css"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/coasys/we-coasys.git",
-    "directory": "packages/design-system/2-themes"
-  }
+  ]
 }
