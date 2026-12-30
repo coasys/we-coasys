@@ -109,7 +109,7 @@
     "@we/design-utils": "workspace:*",
     "@we/drag": "workspace:*",
     "@we/tokens": "workspace:*",
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.0",
     "jdenticon": "3.3.0",
     "leaflet": "^1.9.4",
     "lit": "3.3.3",

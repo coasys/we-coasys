@@ -320,6 +320,8 @@ export default class Markdown extends DesignSystemElement {
     */
     const parsed = md.parse(this.content, { async: false }) as string;
     const fragment = DOMPurify.sanitize(parsed, { RETURN_DOM_FRAGMENT: true });
+    // Null is for XHTML that cannot be read, which this is not.
+    if (!fragment) return html`<div part="base"></div>`;
     /*
       Tables get the scrolling band their CSS works against — wrapped after sanitising rather than
       emitted by a marked renderer, so the wrapper is the element's own and never reaches the
